@@ -15,11 +15,11 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
-
-from sttengine import views
+from django.urls import include, path
+from sttengine.views import ReactView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('stt/', views.index, name='index')
+    path('wel/', ReactView.as_view(), name='react-listasdfasdf'),
+    path('', include('sttengine.urls')),
 ]
