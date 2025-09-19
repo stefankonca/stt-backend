@@ -1,8 +1,9 @@
-from django.contrib import admin
-from django.urls import include, path
+from django.urls import path
+from . import views
 
-app_name='sttengine'
+app_name = 'sttengine'
 
 urlpatterns = [
-    path('', include('sttengine/index.html')),
+    path('', views.index, name='index'),
+    path('transcription', views.transcription, name='transcription'),
 ]
