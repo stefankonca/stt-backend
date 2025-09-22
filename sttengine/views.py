@@ -6,6 +6,7 @@ from django.core.files.storage import default_storage
 from django.core.files.base import ContentFile
 import os
 
+from sttengine.utils.summarization import summarize_transcript
 from sttengine.utils.transcription import transcribe_audio
 
 # Create your views here.
@@ -32,10 +33,12 @@ def transcription(request):
         progress_bar=True
     )
 
+    summary = summarize_transcript(
+        transcript_text=transcript.get("text", ""),
+        lm_model='Llama-3.1-8B-Instruct'
+    )
+
     return JsonResponse({
-        'text': 'Transcription placeholder for ' + uploaded_file.name,
-        'filename': uploaded_file.name,
-        'media_path': save_path,
         'transcript': transcript["text"],
-        'duration': transcript["duration"],
+        'summary': summary.get('markdown', '')
     })
