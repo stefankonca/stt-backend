@@ -6,6 +6,8 @@ from django.core.files.storage import default_storage
 from django.core.files.base import ContentFile
 import os
 
+from sttengine.utils.transcription import transcribe_audio
+
 # Create your views here.
 def index(request):
     return render(request, 'sttengine/index.html', {'context': 'Greetings'})
@@ -22,9 +24,18 @@ def transcription(request):
 
     # TODO: Replace with real STT engine integration (e.g., Whisper)
     # For now, return a dummy transcription and the saved path
+
+    transcript = transcribe_audio(
+        audio_path=os.path.join('media', save_path),
+        model_name="large-v3",
+        device="auto",
+        progress_bar=True
+    )
+
     return JsonResponse({
         'text': 'Transcription placeholder for ' + uploaded_file.name,
         'filename': uploaded_file.name,
         'media_path': save_path,
-        'transcript': 'A new transcription for ' + uploaded_file.name + ' has generated.'
+        'transcript': transcript["text"],
+        'duration': transcript["duration"],
     })
