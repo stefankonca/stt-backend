@@ -6,4 +6,5 @@ app_name = 'sttengine'
 urlpatterns = [
     path('', views.index, name='index'),
     path('transcription', views.transcription, name='transcription'),
+    path('transcription/answer', views.generate_answer, name='answer'),
 ]
