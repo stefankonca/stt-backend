@@ -38,12 +38,12 @@ def transcription(request):
 
     summary = summarize_transcript(
         transcript_text=transcript.get("text", ""),
-        lm_model='Llama-3.1-8B-Instruct'
+        lm_model='openai/gpt-oss-20b'
     )
 
     recording_type = infer_recording_type(
         transcript_text=transcript.get("text", ""),
-        lm_model='Llama-3.1-8B-Instruct'
+        lm_model='openai/gpt-oss-20b'
     )
 
     # Store latest results in session for subsequent QA requests
@@ -91,7 +91,7 @@ def generate_answer(request):
         summary_markdown=summary,
         recording_type=recording_type,
         question=question,
-        lm_model='Llama-3.1-8B-Instruct'
+        lm_model='openai/gpt-oss-20b'
     )
 
     return JsonResponse({
