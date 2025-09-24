@@ -1,0 +1,9 @@
+time:07:58	mp4	45MB	2:27:00 PM -> 2:43:07 PM (16m 07s)
+transcribing: 2:37:30 PM (10m 30s)
+summarizing: 2:41:30 PM (4m)
+answering: 2:42:00 PM -> 2:43:07 PM (1m 07s)
+
+time:03:16	m4a	4.6MB	2:51:00 PM -> 2:59:20 PM (7m 42s)
+transcribing: 2:54:14 PM (3m 14s)
+summarizing: 2:57:52 PM (3m 38s)
+answering: 2:58:30 PM -> 2:59:20 PM (50s)
